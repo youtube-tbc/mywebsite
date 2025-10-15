@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tech Bench Corner</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #0f2027);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 0 10px #00ffe7,
+                   0 0 20px #00ffe7,
+                   0 0 40px #00ffe7,
+                   0 0 80px #00ffe7;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 1s ease;
+    }
+
+    body.flash {
+      background: #ffffff !important;
+    }
+
+    h1.show {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Welcome to Tech Bench Corner</h1>
+
+  <script>
+    const body = document.body;
+    const title = document.getElementById("title");
+
+    // Function to do a single flash
+    function flash(duration = 100) {
+      body.classList.add("flash");
+      setTimeout(() => body.classList.remove("flash"), duration);
+    }
+
+    // Sequence of lightning flashes
+    function lightningEffect() {
+      const timings = [0, 150, 300, 800]; // Multiple flash timings (ms)
+      timings.forEach((time, index) => {
+        setTimeout(() => flash(index === timings.length - 1 ? 150 : 80), time);
+      });
+
+      // Show the title after all flashes
+      setTimeout(() => {
+        title.classList.add("show");
+      }, timings[timings.length - 1] + 400);
+    }
+
+    window.onload = () => {
+      setTimeout(lightningEffect, 1000); // Wait 1 sec, then start lightning
+    };
+  </script>
+</body>
+</html>
